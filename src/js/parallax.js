@@ -2,6 +2,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export function initGlobalParallax() {
+  // En táctil no hay parallax con scrub (8 imágenes desenfocadas en el hilo
+  // de scroll); el movimiento lo da el keyframe CSS atmo-float.
   if (('ontouchstart' in window) || navigator.maxTouchPoints > 0) return;
   gsap.utils.toArray('.parallax-asset').forEach((asset) => {
     const isProceso = asset.classList.contains('proceso-parallax-asset');

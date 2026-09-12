@@ -80,14 +80,6 @@ export const products = [
     image: "/images/productos/mewi-10-sm.webp"
   },
   {
-    name: "Nutella",
-    desc: "Mezcla cremosa de avellanas y cacao con leche.",
-    gradient: "linear-gradient(180deg, #fff7ed 0%, #ffedd5 60%, #fed7aa 100%)",
-    accentColor: "#5f452cff",
-    tag: "🍫 Cremoso",
-    image: "/images/productos/mewi-11-sm.webp"
-  },
-  {
     name: "Piña Colada",
     desc: "Mezcla cremosa de piña y coco con leche.",
     gradient: "linear-gradient(180deg, #f7fee7 0%, #ecfccb 60%, #d9f99d 100%)",

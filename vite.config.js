@@ -46,6 +46,11 @@ export default defineConfig({
     }
   },
   optimizeDeps: {
-    include: ['gsap']
+    include: ['gsap'],
+    // maplibre-gl arranca su Web Worker con new URL(..., import.meta.url). El
+    // prebundle de esbuild reescribe esa URL y el worker nunca levanta: el
+    // estilo carga pero los tiles se quedan colgados, sin error. Excluirlo lo
+    // deja servirse como ESM tal cual.
+    exclude: ['maplibre-gl', '@maplibre/maplibre-gl-leaflet']
   }
 });

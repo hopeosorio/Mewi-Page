@@ -31,7 +31,10 @@ if (mapContainer) {
       import('./js/map.js');
       mapObserver.disconnect();
     }
-  }, { rootMargin: '200px' });
+    // 1500px: el chunk del mapa pesa ~318KB gz (motor WebGL de MapLibre).
+    // A 200px la descarga arrancaba casi encima de la sección y se veía el
+    // hueco. Descargar antes; el init sigue disparando cerca (ver map.js).
+  }, { rootMargin: '1500px' });
   mapObserver.observe(mapContainer);
 }
 

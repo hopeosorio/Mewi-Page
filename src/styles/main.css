@@ -22,8 +22,10 @@
   --gradient-warm: linear-gradient(135deg, #6180ae 0%, #a8c5de 100%);
   --gradient-cool: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
   --gradient-fresh: linear-gradient(135deg, #43e97b 0%, #38f9d6 100%);
-  --font-primary: 'Inter', -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans', var(--font-primary);
+  --font-primary: 'Open Sauce One', -apple-system, sans-serif;
+  /* Probando Open Sauce en todo. Para volver a Peace Sans en display:
+     'Peace Sans', var(--font-primary) — el @font-face sigue en fonts.css. */
+  --font-display: var(--font-primary);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
@@ -925,15 +927,26 @@ img {
 
 .hero-title {
   font-family: var(--font-primary);
-  font-size: clamp(3.5rem, 12vw, 9.5rem);
+  /* La línea larga ("wi - NOSOTROS") mide 8.32em con el prefijo a cap height.
+     El tope sale de 1200px / 8.32em = 144px = 9rem; el término vw se baja en
+     proporción para que tampoco se salga en anchos intermedios. */
+  font-size: clamp(3.5rem, 10vw, 8.9rem);
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.05em;
   text-transform: uppercase;
+  padding-top: 0.35em;
 }
 
 .title-line {
   display: block;
+  /* overflow:hidden recorta el reveal desde abajo. Con las letras del logo a
+     cap height, el punto de la "i" sobresale ~0.23em por encima de la caja de
+     línea (line-height: 0.9) y se cortaba. El padding agranda la caja de
+     recorte hacia arriba y el margen negativo cancela el desplazamiento;
+     .hero-title recupera el hueco con su propio padding. */
+  padding-top: 0.35em;
+  margin-top: -0.35em;
   overflow: hidden;
 }
 
@@ -944,16 +957,23 @@ img {
 }
 
 .title-prefix {
+  /* Letras del propio logotipo, vectorizadas desde public/brand/icono-web.webp.
+     Son minúsculas: el logo no tiene versales.
+     Las dos comparten el sistema de coordenadas del logo (ancho 570), así que
+     un mismo `width` les da la misma escala y deja los guiones de las dos
+     líneas en la misma vertical. La "wi" va centrada respecto a la "me", tal
+     como en el logo.
+     El recorte va pegado a la tinta por abajo y no hay descendentes: el borde
+     inferior del SVG ES la línea base, y vertical-align: baseline las asienta.
+     WIDTH es el único knob de tamaño. */
   display: inline-block;
-  width: 1.6em;
-  text-align-last: justify;
+  width: 2.153em;
+  height: auto;
+  vertical-align: baseline;
   color: #6180ae;
-  -webkit-text-fill-color: #6180ae;
+  -webkit-text-fill-color: currentColor;
   background: none;
-}
-
-.hero-title-mobile {
-  display: none;
+  margin-right: 0.06em;
 }
 
 .gradient-text {
@@ -1038,16 +1058,21 @@ img {
     margin-bottom: 48px;
   }
 
-  .hero-title-desktop {
+  /* En móvil se ocultan los sufijos y quedan solo las letras del logo, apiladas
+     "me" sobre "wi" — la misma composición del lockup, con los mismos trazados
+     que usa el desktop: sin duplicar paths ni meter una imagen. */
+  .title-suffix {
     display: none;
   }
 
-  .hero-title-mobile {
-    display: block;
+  .title-prefix {
+    margin-right: 0;
   }
 
   .hero-title {
-    font-size: clamp(4.5rem, 22vw, 8rem);
+    /* Apiladas, cada línea mide solo 2.15em de ancho, así que la fuente puede
+       crecer bastante más que en desktop. */
+    font-size: clamp(5rem, 30vw, 9rem);
     line-height: 1;
     text-align: center;
   }
@@ -1099,18 +1124,19 @@ img {
 .marquee-section {
   padding: 100px 0 50px;
   overflow: hidden;
-  /* Ultra-smooth Scrim Gradient Background */
+  /* Arriba se funde con el hero (transparente); abajo CIERRA opaco en el mismo
+     #fdfdfc de .favoritos. Antes terminaba en transparent y el corte contra el
+     blanco sólido de la sección siguiente se veía como una línea. */
   background: linear-gradient(to bottom,
       transparent 0%,
       rgba(253, 253, 252, 0.05) 5%,
       rgba(253, 253, 252, 0.15) 10%,
       rgba(253, 253, 252, 0.3) 20%,
       rgba(253, 253, 252, 0.4) 30%,
-      rgba(253, 253, 252, 0.4) 70%,
-      rgba(253, 253, 252, 0.3) 80%,
-      rgba(253, 253, 252, 0.15) 90%,
-      rgba(253, 253, 252, 0.05) 95%,
-      transparent 100%);
+      rgba(253, 253, 252, 0.45) 60%,
+      rgba(253, 253, 252, 0.7) 80%,
+      rgba(253, 253, 252, 0.9) 92%,
+      #fdfdfc 100%);
   backdrop-filter: blur(40px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(40px) saturate(180%);
   position: relative;
@@ -1118,17 +1144,16 @@ img {
   margin-bottom: 0;
   z-index: 10;
 
-  /* Optical Scrim Mask for Zero-Line Visibility */
+  /* La máscara solo difumina el borde SUPERIOR. Si también desvaneciera el
+     inferior, volvería a asomar el hero por debajo y reaparecería el corte. */
   mask-image: linear-gradient(to bottom,
       transparent 0%,
       black 25%,
-      black 75%,
-      transparent 100%);
+      black 100%);
   -webkit-mask-image: linear-gradient(to bottom,
       transparent 0%,
       black 25%,
-      black 75%,
-      transparent 100%);
+      black 100%);
 }
 
 .marquee-track {
@@ -4219,7 +4244,7 @@ img {
 .footer-pearl,
 .footer-pearl-static {
   position: absolute;
-  background-image: url('/brand/Esfera5.webp');
+  background-image: url('/brand/Esfera6.webp');
   background-size: contain;
   background-repeat: no-repeat;
   border-radius: 50%;
@@ -4501,10 +4526,10 @@ img {
   margin-bottom: 32px;
 }
 
-/* Bottom bar — flota SOBRE las perlas */
+/* Bottom bar — flota SOBRE las perlas y sobre la pila horneada (z50) */
 .footer-bottom {
   position: relative;
-  z-index: 10;
+  z-index: 60;
   padding: 24px 48px 250px;
   /* padding-bottom extendido para hacer de ancla visual */
   text-align: center;
@@ -4514,6 +4539,20 @@ img {
   font-size: 0.8125rem;
   color: rgba(100, 80, 60, 0.7);
   letter-spacing: 0.03em;
+}
+
+/* Atribución del mapa. Vive aquí y no sobre el mapa, pero sigue siendo
+   obligatoria: los datos son de OpenStreetMap bajo ODbL. */
+.footer-mapcredit {
+  margin-top: 6px;
+  font-size: 0.6875rem !important;
+  opacity: 0.65;
+}
+
+.footer-mapcredit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 
@@ -5128,6 +5167,10 @@ button.s-card-cta {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  /* z-index negativo: los productos quedan por DEBAJO del fondo de cualquier
+     sección que tenga uno — las azules (var(--color-accent-1)) y el footer los
+     tapan solos. Solo asoman en hero, valores, equipo y final-cta, que son las
+     que no pintan fondo. */
   z-index: -1;
   overflow: hidden;
 }
@@ -5147,10 +5190,14 @@ button.s-card-cta {
   transform: rotate(15deg);
 }
 
+/* Los pares (derecha) reflejan los offsets y rotaciones de los impares
+   (izquierda): mismo asomo por el borde y mismo ángulo en espejo. Antes la
+   derecha usaba valores distintos (-8%, 5%, 12%, -2%) y quedaba más metida
+   hacia dentro y más recortada, así que el lado se leía vacío. */
 .p-2 {
   top: 15%;
-  right: -8%;
-  transform: rotate(-20deg);
+  right: -5%;
+  transform: rotate(-15deg);
 }
 
 .p-3 {
@@ -5161,8 +5208,8 @@ button.s-card-cta {
 
 .p-4 {
   top: 45%;
-  right: 5%;
-  transform: rotate(-10deg);
+  right: 8%;
+  transform: rotate(-45deg);
 }
 
 .p-5 {
@@ -5173,8 +5220,8 @@ button.s-card-cta {
 
 .p-6 {
   top: 75%;
-  right: 12%;
-  transform: rotate(25deg);
+  right: -3%;
+  transform: rotate(-110deg);
 }
 
 .p-7 {
@@ -5185,15 +5232,38 @@ button.s-card-cta {
 
 .p-8 {
   top: 95%;
-  right: -2%;
-  transform: rotate(10deg);
+  right: 5%;
+  transform: rotate(35deg);
+}
+
+/* Flotado para móvil. Anima `translate`, no `transform`: son propiedades
+   independientes, así que la rotación estática de cada .p-N se conserva.
+   Va por keyframes CSS y no por ScrollTrigger a propósito — en táctil el
+   parallax con scrub pone 8 imágenes desenfocadas en el hilo de scroll. */
+@keyframes atmo-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -20px;
+  }
 }
 
 @media (max-width: 768px) {
   .parallax-asset {
     width: 100px;
     filter: blur(2px) opacity(0.3);
+    animation: atmo-float 8s ease-in-out infinite;
   }
+
+  .p-2 { animation-duration: 11s; animation-delay: -2s; }
+  .p-3 { animation-duration: 9s;  animation-delay: -5s; }
+  .p-4 { animation-duration: 13s; animation-delay: -1s; }
+  .p-5 { animation-duration: 10s; animation-delay: -7s; }
+  .p-6 { animation-duration: 12s; animation-delay: -3s; }
+  .p-7 { animation-duration: 9.5s; animation-delay: -6s; }
+  .p-8 { animation-duration: 14s; animation-delay: -4s; }
 }
 
 /* New Cinematic assets for Proceso section */
@@ -5451,11 +5521,10 @@ button.s-card-cta {
       rgba(22, 16, 11, 0.15) 10%,
       rgba(22, 16, 11, 0.3) 20%,
       rgba(22, 16, 11, 0.4) 30%,
-      rgba(22, 16, 11, 0.4) 70%,
-      rgba(22, 16, 11, 0.3) 80%,
-      rgba(22, 16, 11, 0.15) 90%,
-      rgba(22, 16, 11, 0.05) 95%,
-      transparent 100%);
+      rgba(22, 16, 11, 0.45) 60%,
+      rgba(22, 16, 11, 0.7) 80%,
+      rgba(22, 16, 11, 0.9) 92%,
+      var(--color-bg) 100%);
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none;
 }
@@ -5591,6 +5660,7 @@ button.s-card-cta {
   .footer-pearl,
   .footer-pearl-static,
   .footer-product-float,
+  .parallax-asset,
   .galeria-track {
     animation: none !important;
   }

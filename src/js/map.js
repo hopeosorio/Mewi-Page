@@ -1,5 +1,7 @@
 import 'leaflet/dist/leaflet.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import L from 'leaflet';
+import '@maplibre/maplibre-gl-leaflet';
 
 const LOCATIONS = [
   {
@@ -43,13 +45,17 @@ function initMap() {
     dragging: true,
   });
 
-  // CartoDB Positron — estilo limpio beige/cream, sin API key
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd',
-    maxZoom: 19,
+  // OpenFreeMap Positron — vector, sin API key ni límite de uso.
+  // Vector y no raster porque ningún proveedor keyless sirve tiles @2x: en
+  // pantallas retina los 256px se ven borrosos. El vector rasteriza al DPR real.
+  // maplibreGL() monta MapLibre como capa de Leaflet, así los marcadores,
+  // popups y el CSS .leaflet-* siguen siendo de Leaflet.
+  L.maplibreGL({
+    style: 'https://tiles.openfreemap.org/styles/positron'
   }).addTo(map);
-
-  // Sin badge de atribución sobre el mapa; el crédito requerido (CARTO/OSM) va en el footer.
+  // Sin badge sobre el mapa: el crédito obligatorio a OpenFreeMap/OpenStreetMap
+  // está en el footer (.footer-mapcredit). Si quitas ese texto, vuelve a
+  // encender attributionControl — la ODbL lo exige en algún lado visible.
 
   // Pins + popups
   LOCATIONS.forEach((loc, i) => {
@@ -105,7 +111,7 @@ function bootstrapMap() {
       io.disconnect();
       initMap();
     }
-  }, { rootMargin: '200px' });
+  }, { rootMargin: '400px' });
   io.observe(container);
 }
 

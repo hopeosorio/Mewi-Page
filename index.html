@@ -10,6 +10,9 @@
   <meta name="keywords" content="bubble tea, boba tea, tapioca, bebida artesanal, mewi, DH">
   <link rel="canonical" href="https://mewi.com.mx/">
 
+  <!-- El mapa carga diferido; abrir DNS+TLS antes ahorra ~200-400ms en móvil -->
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+
   <!-- Favicons / icons -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -56,8 +59,8 @@
   </script>
 
   <link rel="preload" as="image" href="/images/productos/mewi-1-sm.webp" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/plus-jakarta-sans-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/open-sauce-one-400.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/open-sauce-one-700.woff2">
   <link rel="stylesheet" href="/src/styles/main.css">
   <meta name="theme-color" content="#0f0a14">
   <!-- Anti-flash: set theme before first paint -->
