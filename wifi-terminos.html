@@ -15,14 +15,8 @@
   --grad:linear-gradient(135deg,#6180ae 0%,#7c9fc9 100%);
   --radius:28px;--track:#e6edf5;--card-shadow:0 24px 48px rgba(97,128,174,.14);
 }
-/* modo oscuro: paleta de la landing ([data-theme="dark"] en main.css).
-   En el portal sigue al teléfono; en mewi.com.mx también respeta el tema elegido en la landing. */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  color-scheme:dark;--bg:#16100b;--surface:#261a12;--text:#ede0cc;--text-2:#b09880;--muted:#7a6858;--border:#3a2818;
-  --track:rgba(255,255,255,.08);--card-shadow:0 24px 48px rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{
-  color-scheme:dark;--bg:#16100b;--surface:#261a12;--text:#ede0cc;--text-2:#b09880;--muted:#7a6858;--border:#3a2818;
-  --track:rgba(255,255,255,.08);--card-shadow:0 24px 48px rgba(0,0,0,.5)}
+/* siempre en claro, sin importar el tema del teléfono o de la landing */
+:root{color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{
@@ -123,14 +117,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .hidden{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem('mewi-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', t);
-    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
-  })();
-</script></head>
+</head>
 <body>
 <div class="wrap">
   <div class="card terms">
