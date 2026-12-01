@@ -230,7 +230,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
   var fin = +q.get('fin'), ini = +q.get('ini');
 
   // Tienda: solo la del teléfono. Si llegó desde el portal eligiendo una (?store=android|ios),
-  // la tarjeta de la app sube arriba como "Último paso".
+  // la tarjeta de la app sube arriba, resaltada.
   var ua = navigator.userAgent, store = q.get('store');
   var which = store === 'ios' || store === 'android' ? store
     : (/iPhone|iPad|iPod/i.test(ua) ? 'ios' : (/Android/i.test(ua) ? 'android' : null));
@@ -241,8 +241,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
     lead.parentNode.insertBefore(card, lead.nextSibling);
     card.className += ' pick';
     card.style.margin = '0 0 18px';
-    document.getElementById('AppTitle').textContent = 'Último paso: toca para descargar';
-    document.getElementById('AppSub').textContent = store === 'ios' ? 'Toca el botón y se abrirá la App Store.' : 'Toca el botón y se abrirá Google Play.';
+    document.getElementById('AppTitle').textContent = 'Descarga la app Mewi';
   }
   try {
     if (fin) localStorage.setItem('mewi-wifi', JSON.stringify({ fin: fin, ini: ini }));
