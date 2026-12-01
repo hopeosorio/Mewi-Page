@@ -112,6 +112,9 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .foot{text-align:center;margin-top:20px;font-size:13px;color:var(--text-2);line-height:1.7}
 .foot .place{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
 .foot .place .ico{width:14px;height:14px}
+.foot-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.foot-links a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--a1);text-decoration:none;padding:4px 2px}
+.foot-links .ico{width:15px;height:15px}
 
 .msg{display:none;margin-bottom:16px;padding:14px 16px;border-radius:16px;font-size:14px;font-weight:700;line-height:1.4;text-align:left}
 #ErrorDialog,#WarningDialog{background:#fdf0ec;color:#a13c2a}
@@ -140,6 +143,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 </svg>
 
@@ -194,8 +198,12 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
       </div>
     </div>
   </div>
-  <p class="foot">Mewi es un nuevo concepto.<br/>
-    <a href="/" class="place"><svg class="ico"><use href="#i-globe"/></svg>mewi.com.mx</a> · <a href="/wifi-terminos" class="place">Términos del WiFi</a></p>
+  <div class="foot">Mewi es un nuevo concepto.
+    <div class="foot-links">
+      <a href="/"><svg class="ico"><use href="#i-globe"/></svg>mewi.com.mx</a>
+      <a href="/wifi-terminos"><svg class="ico"><use href="#i-doc"/></svg>Términos del WiFi</a>
+    </div>
+  </div>
 </div>
 <script>
 (function () {
