@@ -43,6 +43,7 @@ export default defineConfig({
         soporte: 'soporte.html',
         'eliminar-cuenta': 'eliminar-cuenta.html',
         wifi: 'wifi.html',
+        'wifi-terminos': 'wifi-terminos.html',
       }
     }
   },

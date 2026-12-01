@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Términos de uso · Mewi</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="/brand/icono-web.webp" />
+<style>
+@font-face{font-family:'Open Sauce One';font-weight:400;src:url('/fonts/open-sauce-one-400.woff2') format('woff2')}
+@font-face{font-family:'Open Sauce One';font-weight:700;src:url('/fonts/open-sauce-one-700.woff2') format('woff2')}
+:root{
+  --bg:#faf9f7;--surface:#fff;--text:#1a1a1a;--text-2:#666;--muted:#999;--border:#ebe8e4;
+  --a1:#6180ae;--a2:#7c9fc9;--a3:#a8c5de;--tint:rgba(168,197,222,.22);
+  --grad:linear-gradient(135deg,#6180ae 0%,#7c9fc9 100%);
+  --radius:28px;--track:#e6edf5;--card-shadow:0 24px 48px rgba(97,128,174,.14);
+}
+/* modo oscuro: paleta de la landing ([data-theme="dark"] en main.css).
+   En el portal sigue al teléfono; en mewi.com.mx también respeta el tema elegido en la landing. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg:#16100b;--surface:#261a12;--text:#ede0cc;--text-2:#b09880;--muted:#7a6858;--border:#3a2818;
+  --track:rgba(255,255,255,.08);--card-shadow:0 24px 48px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#16100b;--surface:#261a12;--text:#ede0cc;--text-2:#b09880;--muted:#7a6858;--border:#3a2818;
+  --track:rgba(255,255,255,.08);--card-shadow:0 24px 48px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:'Open Sauce One',-apple-system,system-ui,sans-serif;
+  background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:28px 16px 40px;position:relative;overflow-x:hidden;
+}
+/* orbes difuminados: mismo fondo que el hero de la landing (.gradient-orb) */
+body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:0;pointer-events:none;filter:blur(120px);opacity:.5}
+body::before{width:600px;height:600px;top:-200px;left:-100px;background:linear-gradient(135deg,#6180ae 0%,#7c9fc9 100%)}
+body::after{width:500px;height:500px;bottom:-150px;right:-100px;background:linear-gradient(135deg,#6180ae 0%,#a8c5de 100%)}
+.wrap{position:relative;z-index:1;width:100%;max-width:420px;animation:rise .5s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:32px 22px 24px;text-align:center}
+.logo{width:84px;height:84px;display:block;margin:0 auto 18px;border-radius:22px;box-shadow:0 10px 24px rgba(97,128,174,.3)}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.fill{fill:currentColor;stroke:none}
+
+/* insignia de estado */
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--a1);background:var(--tint);padding:7px 14px 7px 10px;border-radius:999px;margin-bottom:14px}
+.badge .ico{width:16px;height:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3fb27f;box-shadow:0 0 0 0 rgba(63,178,127,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(63,178,127,0)}100%{box-shadow:0 0 0 0 rgba(63,178,127,0)}}
+
+h1{font-size:28px;line-height:1.12;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--text-2);font-size:15px;line-height:1.5;margin-bottom:20px}
+
+/* beneficios */
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:22px}
+.perk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;background:var(--bg);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text)}
+.perk .ico{width:22px;height:22px;color:var(--a1)}
+
+/* botones */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--grad);padding:17px 20px;border-radius:18px;box-shadow:0 10px 24px rgba(97,128,174,.32);text-decoration:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97);box-shadow:0 4px 12px rgba(97,128,174,.3)}
+.btn.loading{opacity:.75;pointer-events:none}
+.legal{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.5}
+.legal a,.foot a{color:var(--a1);font-weight:700;text-decoration:none}
+
+/* ícono de éxito (pantalla de conectado del portal) */
+.ok{width:84px;height:84px;margin:4px auto 20px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 0 0 rgba(97,128,174,.45),0 12px 28px rgba(97,128,174,.35);animation:okpop .5s cubic-bezier(.16,1,.3,1),okring 2.4s 0.5s infinite}
+.ok .ico{width:40px;height:40px;stroke-width:3}
+@keyframes okpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes okring{70%{box-shadow:0 0 0 16px rgba(97,128,174,0),0 12px 28px rgba(97,128,174,.35)}100%{box-shadow:0 0 0 0 rgba(97,128,174,0),0 12px 28px rgba(97,128,174,.35)}}
+
+/* temporizador */
+.timer{background:var(--bg);border:1px solid var(--border);border-radius:22px;padding:18px;margin:6px 0 18px;text-align:left}
+.timer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.timer-left{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2)}
+.timer-left .ico{color:var(--a1)}
+.timer-min{font-size:30px;font-weight:700;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.timer-min small{font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;border-radius:99px;background:var(--grad);transition:width .6s}
+.timer-end{margin-top:10px;font-size:12px;color:var(--muted)}
+
+/* lista de enlaces */
+.section-title{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;margin:22px 4px 10px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid var(--border);background:var(--surface);text-decoration:none;color:var(--text);text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .15s}
+.row:active{transform:scale(.98);border-color:var(--a3)}
+.row-ico{width:34px;height:34px;flex:none;object-fit:contain;margin:4px}
+.row-txt{flex:1;min-width:0}
+.row-txt b{display:block;font-size:15px}
+.row-txt span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.row-cta{font-size:13px;font-weight:700;color:var(--a1)}
+.row-cta::after{content:" →"}
+.row-pills{display:flex;gap:6px}
+.row-pills a{font-size:12px;font-weight:700;color:var(--a1);background:var(--tint);padding:7px 10px;border-radius:999px;text-decoration:none}
+
+/* app */
+.app-card{margin-top:22px;padding:18px;border-radius:22px;background:var(--bg);border:1px solid var(--border)}
+.app-head{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:14px}
+.app-icon{width:52px;height:52px;border-radius:14px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.app-head b{display:block;font-size:16px}
+.app-head span{display:block;font-size:13px;color:var(--text-2);margin-top:2px}
+.badges{display:flex;gap:8px;justify-content:center}
+.badges a{flex:1;display:block;-webkit-tap-highlight-color:transparent}
+.badges a:active{transform:scale(.97)}
+.badges img{display:block;width:100%;height:auto;max-height:48px;object-fit:contain}
+
+.foot{text-align:center;margin-top:20px;font-size:13px;color:var(--text-2);line-height:1.7}
+.foot .place{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.foot .place .ico{width:14px;height:14px}
+
+.msg{display:none;margin-bottom:16px;padding:14px 16px;border-radius:16px;font-size:14px;font-weight:700;line-height:1.4;text-align:left}
+#ErrorDialog,#WarningDialog{background:#fdf0ec;color:#a13c2a}
+#InfoDialog{background:var(--tint);color:var(--a1)}
+
+.terms{text-align:left}
+.terms h2{font-size:16px;margin:18px 0 6px}
+.terms p{font-size:14px;line-height:1.55;color:var(--text-2)}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('mewi-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+  })();
+</script></head>
+<body>
+<div class="wrap">
+  <div class="card terms">
+    <img class="logo" src="/brand/icono-web.webp" alt="Mewi" />
+    <h1 style="text-align:center">Términos de uso</h1>
+
+    <h2>1. Servicio gratuito</h2>
+    <p>Mewi ofrece internet inalámbrico gratuito a sus clientes como cortesía, con un límite de 1 hora por dispositivo al día. La velocidad y disponibilidad pueden variar y el servicio puede suspenderse sin previo aviso.</p>
+
+    <h2>2. Uso responsable</h2>
+    <p>Está prohibido usar la red para actividades ilegales, descargar o distribuir contenido protegido por derechos de autor, enviar spam o afectar el servicio de otras personas.</p>
+
+    <h2>3. Seguridad</h2>
+    <p>Es una red pública. Evita realizar operaciones sensibles (bancos, contraseñas) sin una conexión segura (https). Mewi no se hace responsable por pérdida de información, virus o daños derivados del uso de la red.</p>
+
+    <h2>4. Datos</h2>
+    <p>Para controlar el tiempo de uso se registra de forma temporal el identificador de tu dispositivo (dirección MAC). No pedimos ni guardamos tu nombre, correo ni historial de navegación.</p>
+
+    <h2>5. Restricciones</h2>
+    <p>Mewi puede limitar la velocidad, bloquear sitios o desconectar dispositivos que hagan mal uso de la red.</p>
+
+    <div style="margin-top:24px">
+      <a class="btn" href="/wifi">Regresar</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
