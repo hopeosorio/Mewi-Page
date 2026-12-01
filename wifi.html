@@ -63,6 +63,11 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .badge-btn:active{transform:scale(.97)}
 .badge-btn img{display:block;width:100%;height:auto;max-height:48px;object-fit:contain}
 
+/* tienda ya elegida: tarjeta resaltada como último paso */
+.app-card.pick{background:var(--tint);border-color:var(--a3)}
+.app-card.pick .badges a{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
 /* ícono de éxito (pantalla de conectado del portal) */
 .ok{width:84px;height:84px;margin:4px auto 20px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 0 0 rgba(97,128,174,.45),0 12px 28px rgba(97,128,174,.35);animation:okpop .5s cubic-bezier(.16,1,.3,1),okring 2.4s 0.5s infinite}
 .ok .ico{width:40px;height:40px;stroke-width:3}
@@ -125,6 +130,21 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .limit-box p{color:var(--text-2);font-size:15px;line-height:1.5}
 .limit .limit-box{display:block}
 .limit .hide-on-limit{display:none!important}
+/* Android: aviso antes de pasar a Chrome */
+.chrome-box{display:none;margin:4px 0 6px}
+.chrome-box h2{font-size:24px;line-height:1.15;margin-bottom:10px}
+.chrome-box p{color:var(--text-2);font-size:15px;line-height:1.55}
+.chrome-box b{color:var(--text)}
+.to-chrome .chrome-box{display:block}
+.to-chrome .hide-on-limit{display:none!important}
+/* Android ya en Chrome: conectando y pasando a mewi.com.mx/wifi */
+.chrome-final{display:none;margin:10px 0 4px}
+.chrome-final h2{font-size:24px;margin:16px 0 6px}
+.spinner{width:44px;height:44px;margin:0 auto;border-radius:50%;border:4px solid var(--tint);border-top-color:var(--a1);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.android-chrome .chrome-final{display:block}
+.android-chrome .hide-on-limit{display:none!important}
+.limit .chrome-final{display:none!important}
 
 .terms{text-align:left}
 .terms h2{font-size:16px;margin:18px 0 6px}
@@ -186,10 +206,10 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
       </div>
     </div>
 
-    <div class="app-card">
+    <div class="app-card" id="AppCard">
       <div class="app-head">
         <img class="app-icon" src="/brand/icono-web.webp" alt="" />
-        <div><b>App Mewi</b><span>Acumula, Canjea, Disfruta.</span></div>
+        <div><b id="AppTitle">App Mewi</b><span id="AppSub">Acumula, Canjea, Disfruta.</span></div>
       </div>
       <div class="badges">
         <a href="https://apps.apple.com/mx/app/mewi/id6778579805" aria-label="Descargar en App Store"><img src="/images/app/app_store_3x_d293084ca1_1e913036d8.webp" alt="Descargar en App Store" /></a>
@@ -208,6 +228,22 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 (function () {
   var q = new URLSearchParams(location.search);
   var fin = +q.get('fin'), ini = +q.get('ini');
+
+  // Tienda: solo la del teléfono. Si llegó desde el portal eligiendo una (?store=android|ios),
+  // la tarjeta de la app sube arriba como "Último paso".
+  var ua = navigator.userAgent, store = q.get('store');
+  var which = store === 'ios' || store === 'android' ? store
+    : (/iPhone|iPad|iPod/i.test(ua) ? 'ios' : (/Android/i.test(ua) ? 'android' : null));
+  var card = document.getElementById('AppCard');
+  if (which) card.getElementsByTagName('a')[which === 'ios' ? 1 : 0].style.display = 'none';
+  if (store === 'ios' || store === 'android') {
+    var lead = document.querySelector('.card .lead');
+    lead.parentNode.insertBefore(card, lead.nextSibling);
+    card.className += ' pick';
+    card.style.margin = '0 0 18px';
+    document.getElementById('AppTitle').textContent = 'Último paso: toca para descargar';
+    document.getElementById('AppSub').textContent = store === 'ios' ? 'Toca el botón y se abrirá la App Store.' : 'Toca el botón y se abrirá Google Play.';
+  }
   try {
     if (fin) localStorage.setItem('mewi-wifi', JSON.stringify({ fin: fin, ini: ini }));
     else { var s = JSON.parse(localStorage.getItem('mewi-wifi') || 'null'); if (s) { fin = s.fin; ini = s.ini; } }
