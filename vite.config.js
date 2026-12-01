@@ -42,6 +42,7 @@ export default defineConfig({
         privacidad: 'privacidad.html',
         soporte: 'soporte.html',
         'eliminar-cuenta': 'eliminar-cuenta.html',
+        wifi: 'wifi.html',
       }
     }
   },

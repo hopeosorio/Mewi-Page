@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>¡Conectado! · Mewi</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="/brand/icono-web.webp" />
+<meta name="theme-color" content="#faf9f7" />
+<!-- Pantalla a la que llega el cliente tras conectarse al WiFi de la sucursal (portal MyPublicWiFi).
+     El portal manda ?ini=<ms>&fin=<ms>; se guarda en localStorage para volver a ver el tiempo. -->
+<style>
+@font-face{font-family:'Open Sauce One';font-weight:400;src:url('/fonts/open-sauce-one-400.woff2') format('woff2')}
+@font-face{font-family:'Open Sauce One';font-weight:700;src:url('/fonts/open-sauce-one-700.woff2') format('woff2')}
+:root{
+  --bg:#faf9f7;--surface:#fff;--text:#1a1a1a;--text-2:#666;--muted:#999;--border:#ebe8e4;
+  --a1:#6180ae;--a2:#7c9fc9;--a3:#a8c5de;--tint:rgba(168,197,222,.22);
+  --grad:linear-gradient(135deg,#6180ae 0%,#7c9fc9 100%);
+  --radius:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:'Open Sauce One',-apple-system,system-ui,sans-serif;
+  background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:28px 16px 40px;position:relative;overflow-x:hidden;
+}
+/* perlas de tapioca decorativas */
+body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:0;pointer-events:none}
+body::before{width:260px;height:260px;top:-90px;right:-80px;background:radial-gradient(circle at 35% 30%,#a8c5de,#6180ae 70%);opacity:.3}
+body::after{width:180px;height:180px;bottom:-60px;left:-60px;background:radial-gradient(circle at 35% 30%,#a8c5de,#7c9fc9 70%);opacity:.25}
+.wrap{position:relative;z-index:1;width:100%;max-width:420px;animation:rise .5s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:0 24px 48px rgba(97,128,174,.14);padding:32px 22px 24px;text-align:center}
+.logo{width:84px;height:84px;display:block;margin:0 auto 18px;border-radius:22px;box-shadow:0 10px 24px rgba(97,128,174,.3)}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.fill{fill:currentColor;stroke:none}
+
+/* insignia de estado */
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--a1);background:var(--tint);padding:7px 14px 7px 10px;border-radius:999px;margin-bottom:14px}
+.badge .ico{width:16px;height:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3fb27f;box-shadow:0 0 0 0 rgba(63,178,127,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(63,178,127,0)}100%{box-shadow:0 0 0 0 rgba(63,178,127,0)}}
+
+h1{font-size:28px;line-height:1.12;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--text-2);font-size:15px;line-height:1.5;margin-bottom:20px}
+
+/* beneficios */
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:22px}
+.perk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;background:var(--bg);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text)}
+.perk .ico{width:22px;height:22px;color:var(--a1)}
+
+/* botones */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--grad);padding:17px 20px;border-radius:18px;box-shadow:0 10px 24px rgba(97,128,174,.32);text-decoration:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97);box-shadow:0 4px 12px rgba(97,128,174,.3)}
+.btn.loading{opacity:.75;pointer-events:none}
+.legal{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.5}
+.legal a,.foot a{color:var(--a1);font-weight:700;text-decoration:none}
+
+/* temporizador */
+.timer{background:var(--bg);border:1px solid var(--border);border-radius:22px;padding:18px;margin:6px 0 18px;text-align:left}
+.timer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.timer-left{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2)}
+.timer-left .ico{color:var(--a1)}
+.timer-min{font-size:30px;font-weight:700;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.timer-min small{font-size:14px}
+.bar{height:8px;border-radius:99px;background:#e6edf5;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;border-radius:99px;background:var(--grad);transition:width .6s}
+.timer-end{margin-top:10px;font-size:12px;color:var(--muted)}
+
+/* lista de enlaces */
+.section-title{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;margin:22px 4px 10px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid var(--border);background:var(--surface);text-decoration:none;color:var(--text);text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .15s}
+.row:active{transform:scale(.98);border-color:var(--a3)}
+.row-ico{width:34px;height:34px;flex:none;object-fit:contain;margin:4px}
+.row-txt{flex:1;min-width:0}
+.row-txt b{display:block;font-size:15px}
+.row-txt span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.row-cta{font-size:13px;font-weight:700;color:var(--a1)}
+.row-cta::after{content:" →"}
+.row-pills{display:flex;gap:6px}
+.row-pills a{font-size:12px;font-weight:700;color:var(--a1);background:var(--tint);padding:7px 10px;border-radius:999px;text-decoration:none}
+
+/* app */
+.app-card{margin-top:22px;padding:18px;border-radius:22px;background:var(--bg);border:1px solid var(--border)}
+.app-head{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:14px}
+.app-icon{width:52px;height:52px;border-radius:14px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.app-head b{display:block;font-size:16px}
+.app-head span{display:block;font-size:13px;color:var(--text-2);margin-top:2px}
+.badges{display:flex;gap:8px;justify-content:center}
+.badges a{flex:1;display:block;-webkit-tap-highlight-color:transparent}
+.badges a:active{transform:scale(.97)}
+.badges img{display:block;width:100%;height:auto;max-height:48px;object-fit:contain}
+
+.foot{text-align:center;margin-top:20px;font-size:13px;color:var(--text-2);line-height:1.7}
+.foot .place{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.foot .place .ico{width:14px;height:14px}
+
+.msg{display:none;margin-bottom:16px;padding:14px 16px;border-radius:16px;font-size:14px;font-weight:700;line-height:1.4;text-align:left}
+#ErrorDialog,#WarningDialog{background:#fdf0ec;color:#a13c2a}
+#InfoDialog{background:var(--tint);color:var(--a1)}
+
+.terms{text-align:left}
+.terms h2{font-size:16px;margin:18px 0 6px}
+.terms p{font-size:14px;line-height:1.55;color:var(--text-2)}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<div class="wrap">
+  <div class="card">
+    <img class="logo" src="/brand/icono-web.webp" alt="Mewi" />
+    <div class="badge"><span class="dot"></span>Conectado</div>
+    <h1>¡Listo, ya tienes <span>internet!</span></h1>
+    <p class="lead">Disfruta tu bebida y navega sin preocuparte.</p>
+
+    <div class="timer" id="Timer" style="display:none">
+      <div class="timer-top">
+        <div class="timer-left"><svg class="ico"><use href="#i-clock"/></svg>Tiempo restante</div>
+        <div class="timer-min" id="MinLeft">60 <small>min</small></div>
+      </div>
+      <div class="bar"><i id="Bar"></i></div>
+      <div class="timer-end" id="TimerEnd">Tu conexión termina a las <b id="EndClock">—</b></div>
+    </div>
+
+    <a class="btn" href="/docs/menu.pdf"><svg class="ico"><use href="#i-menu"/></svg>Ver el menú<svg class="ico"><use href="#i-arrow"/></svg></a>
+
+    <div class="section-title">Síguenos</div>
+    <div class="list">
+      <a class="row" href="https://instagram.com/mewi_mx">
+        <img class="row-ico" src="/wifi/instagram.svg" alt="" />
+        <span class="row-txt"><b>Instagram</b><span>@mewi_mx</span></span>
+        <span class="row-cta">Seguir</span>
+      </a>
+      <a class="row" href="https://facebook.com/Mewi-61560170016556">
+        <img class="row-ico" src="/wifi/facebook.svg" alt="" />
+        <span class="row-txt"><b>Facebook</b><span>Mewi</span></span>
+        <span class="row-cta">Seguir</span>
+      </a>
+      <div class="row">
+        <img class="row-ico" src="/wifi/maps.svg" alt="" />
+        <span class="row-txt"><b>Google Maps</b><span>Califícanos ★</span></span>
+        <span class="row-pills">
+          <a href="https://maps.app.goo.gl/DYWCD5bC3nW8DMmeA">Centro</a>
+          <a href="https://maps.app.goo.gl/uy1fEBBejmPX3dzY9">Plaza</a>
+        </span>
+      </div>
+    </div>
+
+    <div class="app-card">
+      <div class="app-head">
+        <img class="app-icon" src="/brand/icono-web.webp" alt="" />
+        <div><b>App Mewi</b><span>Acumula, Canjea, Disfruta.</span></div>
+      </div>
+      <div class="badges">
+        <a href="https://apps.apple.com/mx/app/mewi/id6778579805" aria-label="Descargar en App Store"><img src="/images/app/app_store_3x_d293084ca1_1e913036d8.webp" alt="Descargar en App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=com.mewi.app" aria-label="Disponible en Google Play"><img src="/images/app/disponible_google_play_3x_c977cae3bc_626cd76465.webp" alt="Disponible en Google Play" /></a>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Mewi es un nuevo concepto.<br/>
+    <a href="/" class="place"><svg class="ico"><use href="#i-globe"/></svg>mewi.com.mx</a></p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var fin = +q.get('fin'), ini = +q.get('ini');
+  try {
+    if (fin) localStorage.setItem('mewi-wifi', JSON.stringify({ fin: fin, ini: ini }));
+    else { var s = JSON.parse(localStorage.getItem('mewi-wifi') || 'null'); if (s) { fin = s.fin; ini = s.ini; } }
+  } catch (e) {}
+  if (!fin) return; // sin datos de sesión: solo se muestra la tarjeta
+  var total = ini ? fin - ini : 3600000;
+  document.getElementById('Timer').style.display = '';
+  document.getElementById('EndClock').textContent = new Date(fin).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
+  function tick() {
+    var left = Math.max(0, fin - Date.now());
+    if (!left) {
+      document.getElementById('MinLeft').innerHTML = '0 <small>min</small>';
+      document.getElementById('TimerEnd').textContent = 'Tu hora de internet terminó. ¡Te esperamos mañana!';
+    } else {
+      document.getElementById('MinLeft').innerHTML = Math.ceil(left / 60000) + ' <small>min</small>';
+    }
+    document.getElementById('Bar').style.width = Math.min(100, left / total * 100) + '%';
+  }
+  tick(); setInterval(tick, 15000);
+})();
+</script>
+</body>
+</html>
